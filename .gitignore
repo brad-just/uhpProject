@@ -1,4 +1,19 @@
-.expo
-.git
-node_modules
-package-lock.json
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.env
+.env*.local
+*.tsbuildinfo
+.DS_Store
+
+# native build output (this is a managed Expo project)
+/ios
+/android
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem

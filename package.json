@@ -1,22 +1,56 @@
 {
-  "name": "empty-project-template",
-  "main": "node_modules/expo/AppEntry.js",
+  "name": "uhp-mobile",
+  "version": "2.0.0",
   "private": true,
+  "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
     "ios": "expo start --ios",
-    "eject": "expo eject"
+    "android": "expo start --android",
+    "lint": "expo lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test",
+    "test:e2e": "jest --config jest.e2e.config.js"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
-    "@expo/vector-icons": "^8.0.0",
-    "expo": "^30.0.1",
-    "expo-cli": "^2.6.14",
-    "global": "^4.3.2",
-    "react": "16.3.1",
-    "react-native": "https://github.com/expo/react-native/archive/sdk-30.0.0.tar.gz",
-    "react-native-elements": "^0.19.1",
-    "react-native-vector-icons": "^4.4.2",
-    "react-navigation": "^2.18.2"
+    "@tanstack/react-query": "^5.108.8",
+    "expo": "~58.1.4",
+    "expo-constants": "~58.0.16",
+    "expo-image": "~58.0.19",
+    "expo-linking": "~58.0.17",
+    "expo-location": "~58.0.24",
+    "expo-router": "~58.1.1",
+    "expo-secure-store": "~58.0.4",
+    "expo-splash-screen": "~58.0.15",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-worklets": "0.13.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "~19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "^58.0.4",
+    "jest": "^30.5.2",
+    "jest-expo": "^58.0.17",
+    "prettier": "^3.10.3",
+    "react-test-renderer": "^19.3.0",
+    "typescript": "~6.0.3"
   }
 }
