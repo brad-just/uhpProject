@@ -18,9 +18,10 @@ status below; the app shows `error` to the user, so keep it human-readable.
 `participation.requirements` always has one entry per requirement (`UHP`, `SJ`), computed for the
 current academic year; `date` is the start of the event that satisfied it, else `null`.
 
-## Relationship to the web app
+## Implementation and tests
 
-The web app (`uhpWebApp`) already has the models and rules (`services.py`, `/api/events/{id}/sign-in`)
-but authenticates with cookie sessions and CSRF tokens, which suit a browser, not a phone. Serving
-this contract needs a small blueprint with token auth (for example, signed expiring tokens) that
-reuses `within_geofence`, `participation_status` and `Event.sign_in_open`.
+The web app implements this in `uhp_app/mobile_api.py`. Example bodies are pinned in
+`contract/v1/*.json`; each repository keeps an identical copy and tests against it (here:
+`__tests__/contract.test.ts`), so neither needs the other to run. Change the contract by editing
+the fixtures in both repositories in the same change. See [e2e.md](e2e.md) for the optional
+end-to-end run against a live server.

@@ -31,13 +31,15 @@ To use a real backend, set its URL (HTTPS) before starting:
 EXPO_PUBLIC_API_URL=https://uhp.example.edu npm start
 ```
 
-The backend must implement the [API contract](docs/api.md).
+The backend must implement the [API contract](docs/api.md); the companion web app does.
 
 ### Checks
 
 ```bash
 npm run check      # eslint, prettier, tsc, jest
 ```
+
+`npm run test:e2e` additionally checks the real client against a running web app ([docs/e2e.md](docs/e2e.md)).
 
 The same checks run in CI on every pull request, along with a job that bundles the app for iOS and
 Android and runs `expo-doctor`, so the build can't silently break.
@@ -80,9 +82,10 @@ More detail: [docs/architecture.md](docs/architecture.md), [docs/api.md](docs/ap
 
 No password reset or change (the old flow generated the code on the phone, which is not secure, and
 it was removed rather than ported), no push notifications, and no offline cache for events. The
-real backend contract in [docs/api.md](docs/api.md) is implemented by the demo backend and tested
-against the client, but the web app does not serve `/api/v1` yet. The app has been bundled for iOS and
-Android and unit-tested; it has not been run on a physical device since the rewrite.
+backend contract in [docs/api.md](docs/api.md) is implemented by the web app and pinned by shared
+fixtures (`contract/v1`); the app's own tests mock the server, and an optional end-to-end test
+([docs/e2e.md](docs/e2e.md)) runs the real client against a live web app. The app has been bundled for
+iOS and Android and unit-tested, but it has not been run on a physical device since the rewrite.
 
 ## Development
 

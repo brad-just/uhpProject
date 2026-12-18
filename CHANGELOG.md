@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Contract tests against shared `contract/v1` fixtures (server mocked) and an optional end-to-end test
+  against a live web app (`npm run test:e2e`).
+
 ## 2.0.0 — Modernization
 
 Rewrite of the original 2019 app (Expo SDK 30, React 16.3, react-navigation 2, PHP backend).
