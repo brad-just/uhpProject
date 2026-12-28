@@ -13,6 +13,9 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: 'react-native*'
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # Expo pins these two to exact versions, so skip patches too.
+      - dependency-name: 'react-native-reanimated'
+      - dependency-name: 'react-native-worklets'
       - dependency-name: 'react'
       - dependency-name: 'react-dom'
       - dependency-name: 'react-test-renderer'
